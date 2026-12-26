@@ -11,7 +11,7 @@
     <RootNamespace>MonkeyTypePortable</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>Monkeytype Portable</Product>
     <Description>Offline, portable recreation of the monkeytype typing test</Description>
     <Copyright>Personal recreation; monkeytype data GPL-3.0 (Miodec and contributors)</Copyright>

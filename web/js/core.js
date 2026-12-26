@@ -4,7 +4,7 @@
 "use strict";
 
 const MT = window.MT = {};
-MT.version = "1.0.0";
+MT.version = window.MT_VERSION || "";   // set by the shell from the exe's version
 
 /* ---------------- math (monkeytype-packages: r, i, a, o, s) ---------------- */
 MT.roundTo1 = (x) => Math.round((x + 2 ** -52) * 10) / 10;

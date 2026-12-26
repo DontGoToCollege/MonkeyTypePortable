@@ -15,6 +15,8 @@ public partial class MainWindow : Window
     const string Host = "app.monkeytype.portable";
     static readonly string StartUrl = $"https://{Host}/index.html";
 
+    static readonly string Version = typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
+
     readonly bool _smoke;
     readonly WindowSettings _settings = WindowSettings.Load();
     readonly List<string> _blocked = new();
@@ -29,6 +31,13 @@ public partial class MainWindow : Window
         _smoke = smoke;
         InitializeComponent();
         ApplyPlacement();
+        Title = $"Monkeytype {Version}";
+        if (smoke)   // the test window stays off screen and never takes focus
+        {
+            ShowActivated = ShowInTaskbar = false;
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = Top = -32000;
+        }
         SetChromeColors(_settings.Background, _settings.Text);
         Loaded += async (_, _) => await InitWebViewAsync();
         Closing += (_, _) => SavePlacement();
@@ -91,13 +100,13 @@ public partial class MainWindow : Window
         core.WebMessageReceived += OnWebMessage;
         core.ContainsFullScreenElementChanged += (_, _) => SetFullscreen(core.ContainsFullScreenElement);
         core.DownloadStarting += OnDownloadStarting;
-        core.DocumentTitleChanged += (_, _) => Title = core.DocumentTitle.Replace("Monkeytype Portable", "Monkeytype");
         core.NavigationCompleted += async (_, e) =>
         {
             Status.Visibility = Visibility.Collapsed;
             if (!e.IsSuccess) PortablePaths.Log("navigation failed: " + e.WebErrorStatus);
             if (_smoke) await RunSmokeAsync(e.IsSuccess);
         };
+        await core.AddScriptToExecuteOnDocumentCreatedAsync($"window.MT_VERSION = '{Version}';");
         core.Navigate(StartUrl);
     }
 
@@ -184,7 +193,7 @@ public partial class MainWindow : Window
         string[] blocked;
         lock (_blocked) blocked = _blocked.ToArray();
         var report = $"navigation ok: {navOk}\nembedded assets: {WebAssets.Count}\ndata dir: {PortablePaths.DataDir}\n" +
-                     $"probe: {probe}\nblocked requests: {blocked.Length}\n" + string.Join("\n", blocked);
+                     $"title: {Title}\nprobe: {probe}\nblocked requests: {blocked.Length}\n" + string.Join("\n", blocked);
         File.WriteAllText(Path.Combine(PortablePaths.DataDir, "smoke.txt"), report);
         Close();
     }

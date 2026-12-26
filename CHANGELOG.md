@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+
+- The version shows in the window title and by the logo.
+
 ## 1.0.0 (2026-10-18)
 
 - First release: an offline, portable monkeytype recreation (single-file `MonkeyType.exe`, WebView2 shell, data in

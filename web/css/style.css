@@ -82,13 +82,14 @@ main { position: relative; }
 .logoText { font-family: "Lexend Deca", sans-serif; position: relative; }
 .logoText .top { font-size: .65rem; color: var(--sub-color); position: absolute; top: -.15rem; left: .1rem; line-height: 1; transition: color .25s; }
 .logoText .bottom { font-size: 2rem; line-height: 2rem; color: var(--text-color); letter-spacing: -.02em; margin-top: .2rem; }
+.logoVersion { font-size: .65rem; color: var(--sub-color); align-self: flex-end; }
 .logo:hover .logoText .top { color: var(--main-color); }
 #menu { display: flex; gap: .1rem; font-size: 1rem; }
 #menu .navIcon { padding: .5em .6em; font-size: 1rem; }
 #menu .navIcon.current { color: var(--text-color); }
 #top .spacer { flex: 1; }
 #offlineBadge { color: var(--sub-color); font-size: .75rem; display: flex; gap: .4em; align-items: center; opacity: .8; }
-body.focus #top .logoText .top, body.focus #menu, body.focus #offlineBadge,
+body.focus #top .logoText .top, body.focus .logoVersion, body.focus #menu, body.focus #offlineBadge,
 body.focus #testConfig, body.focus #bottom, body.focus #languageButton, body.focus #restartTestButton { opacity: 0; pointer-events: none; }
 body.focus { cursor: none; }
 body.focus #top .logoText .bottom, body.focus .logoIcon { color: var(--sub-color); }

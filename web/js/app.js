@@ -185,6 +185,7 @@ MT.app = (() => {
     MT.applyFont();
     MT.applyFontSize();
     document.getElementById("appVersion").textContent = MT.version;
+    document.getElementById("logoVersion").textContent = MT.version;
     MT.test.init();
     MT.result.init();
     MT.commandLine.init();
